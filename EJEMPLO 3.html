@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoAcción 13 | Acción por el Clima - ODS 13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1B5E20;
+      --green-primary: #2E7D32;
+      --green-light: #E8F5E9;
+      --blue-dark: #0D2B45;
+      --blue-primary: #0277BD;
+      --blue-soft: #E1F5FE;
+      --gray-bg: #F5F7F8;
+      --text-dark: #1F2933;
+      --text-muted: #52606D;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .nav-brand {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Barra de Navegación (Estilo Google Sites) */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green-primary);
+      text-decoration: none;
+    }
+
+    .nav-brand span.badge {
+      background: linear-gradient(135deg, var(--green-primary), var(--blue-primary));
+      color: var(--white);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 4px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    nav.nav-links a:hover,
+    nav.nav-links a.active {
+      color: var(--blue-primary);
+      border-bottom-color: var(--green-primary);
+    }
+
+    /* Encabezado Hero con Imagen de Bosque */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 80px 20px;
+      background-image: linear-gradient(
+          135deg,
+          rgba(13, 43, 69, 0.78) 0%,
+          rgba(27, 94, 32, 0.72) 100%
+        ),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #B3E5FC;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: #F0F4F8;
+    }
+
+    /* Botones estilo Google Sites */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--green-primary);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-white {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-outline-white:hover {
+      background-color: var(--white);
+      color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-blue {
+      background-color: var(--blue-primary);
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-blue:hover {
+      background-color: #01579B;
+    }
+
+    /* Contenedores Generales */
+    section {
+      padding: 72px 8%;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header .underline {
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-primary), var(--blue-primary));
+      margin: 0 auto 16px;
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Sección El Problema (Diseño 2 Columnas) */
+    .problem-section {
+      background-color: var(--blue-soft);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .problem-img-wrapper img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .problem-text h2 {
+      font-size: 1.95rem;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+
+    .problem-text p {
+      margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .impact-list li {
+      background-color: var(--white);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--blue-primary);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.96rem;
+    }
+
+    .impact-list li strong {
+      color: var(--blue-dark);
+    }
+
+    /* Sección Soluciones (3 Tarjetas) */
+    .solutions-section {
+      background-color: var(--white);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #E4E7EB;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 24px;
+      flex-grow: 1;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green-primary);
+      background-color: var(--green-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .card-body h3 {
+      font-size: 1.22rem;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Banner Llamado a la Acción */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #01579B 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 64px 20px;
+    }
+
+    .cta-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      color: #E1F5FE;
+    }
+
+    /* Sección de Contacto */
+    .contact-section {
+      background-color: var(--gray-bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 1.9rem;
+      color: var(--blue-dark);
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      background-color: var(--white);
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-icon {
+      font-size: 1.3rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--green-primary);
+      font-size: 0.92rem;
+    }
+
+    /* Estilo tipo Google Forms */
+    .form-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      border-top: 8px solid var(--green-primary);
+      padding: 32px;
+    }
+
+    .form-card h3 {
+      font-size: 1.35rem;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-card .form-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #CBD2D9;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .checkbox-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      border-left: 4px solid var(--green-primary);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Pie de Página */
+    footer {
+      background-color: var(--blue-dark);
+      color: #CBD2D9;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    footer p + p {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #9AA5B1;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .two-col,
+      .cards-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      header.navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 5%;
+        gap: 10px;
+      }
+
+      nav.nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <header class="navbar">
+    <a href="#inicio" class="nav-brand">
+      🌱 EcoAcción <span class="badge">ODS 13</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#problema">El Problema</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#participa">Participa</a>
+    </nav>
+  </header>
+
+  <!-- Encabezado con Imagen de Bosque -->
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Proyecto Escolar · Agenda 2030</span>
+      <h1>EcoAcción 13</h1>
+      <h2>Tu generación tiene el poder de enfriar el planeta.</h2>
+      <p>
+        El cambio climático no es un problema del futuro, es el reto de nuestra preparatoria hoy.
+        Pequeñas decisiones diarias en tu escuela, casa y comunidad suman la fuerza necesaria para proteger nuestro único hogar.
+      </p>
+      <a href="#participa" class="btn btn-primary">Únete al cambio</a>
+    </div>
+  </section>
+
+  <!-- Sección El Problema -->
+  <section id="problema" class="problem-section">
+    <div class="container two-col">
+      <div class="problem-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=900&q=80" alt="Impacto del cambio climático en los bosques y el planeta">
+      </div>
+      <div class="problem-text">
+        <h2>¿Qué está pasando con nuestro clima?</h2>
+        <p>
+          Desde la revolución industrial, la temperatura media de la Tierra ha subido más de <strong>1.1 °C</strong>.
+          Aunque parezca poco, este incremento altera los ciclos del agua, acelera el deshielo de los polos y provoca olas de calor cada vez más extremas.
+        </p>
+        <ul class="impact-list">
+          <li><strong>Escasez de agua:</strong> Sequías más prolongadas afectan el suministro en hogares y escuelas.</li>
+          <li><strong>Eventos extremos:</strong> Lluvias torrenciales, huracanes e inundaciones más frecuentes.</li>
+          <li><strong>Pérdida de biodiversidad:</strong> Miles de especies ven destruido su hábitat natural cada año.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Soluciones (3 Tarjetas) -->
+  <section id="soluciones" class="solutions-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tres Acciones para Combatir el Cambio Climático</h2>
+        <div class="underline"></div>
+        <p>No necesitas ser científico ni político para marcar la diferencia. Empieza hoy con estos tres hábitos:</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Tarjeta 1 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80" alt="Movilidad sostenible en bicicleta">
+          <div class="card-body">
+            <span class="card-badge">Acción 01</span>
+            <h3>Movilidad y Consumo Inteligente</h3>
+            <p>
+              Camina, usa bicicleta o comparte auto para ir a la preparatoria. Reduce el consumo de moda rápida y prioriza productos locales que no viajen miles de kilómetros contaminando.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="Ahorro energético y energías limpias">
+          <div class="card-body">
+            <span class="card-badge">Acción 02</span>
+            <h3>Ahorro Energético y Cero Residuos</h3>
+            <p>
+              Desconecta cargadores que no uses, aprovecha la luz natural y cambia botellas desechables por un termo reutilizable. Menos basura significa menos gases en los vertederos.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Jóvenes plantando árboles en reforestación">
+          <div class="card-body">
+            <span class="card-badge">Acción 03</span>
+            <h3>Reforestación y Áreas Verdes</h3>
+            <p>
+              Participa en jornadas de plantación de árboles nativos y cuida los jardines de tu plantel. Un solo árbol adulto puede absorber hasta 22 kg de CO₂ al año.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Llamada a la Acción -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>¿Listo para pasar de los likes a la acción real?</h2>
+      <p>
+        Forma parte de la brigada estudiantil <strong>EcoAcción 13</strong>. Organizamos retos ecológicos, campañas de reciclaje y jornadas verdes en nuestra preparatoria.
+      </p>
+      <a href="#participa" class="btn btn-outline-white">Únete al cambio</a>
+    </div>
+  </section>
+
+  <!-- Sección de Contacto -->
+  <section id="participa" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Contáctanos y Participa</h2>
+        <p>
+          ¿Tienes una idea para hacer nuestra preparatoria más sustentable o quieres unirte al equipo organizador? Escríbenos o regístrate en el formulario.
+        </p>
+
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Ubicación del Club Ambiental</strong>
+            Edificio Principal, Aula Verde · Preparatoria
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📧</span>
+          <div>
+            <strong>Correo del Proyecto</strong>
+            contacto@ecoaccion13.edu.mx
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📱</span>
+          <div>
+            <strong>Redes Estudiantiles</strong>
+            @EcoAccion13_Prepa
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de Registro -->
+      <div class="form-card">
+        <h3>Regístrate en EcoAcción 13</h3>
+        <p class="form-sub">Completa tus datos para recibir información sobre las próximas actividades.</p>
+
+        <form id="ecoForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" placeholder="Ej. Sofía Hernández" required>
+          </div>
+
+          <div class="form-group">
+            <label for="grupo">Grupo y Semestre *</label>
+            <input type="text" id="grupo" placeholder="Ej. 3° B" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" placeholder="tu.correo@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>¿En qué actividad te gustaría apoyar?</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" value="Reforestación"> Jornadas de reforestación</label>
+              <label><input type="checkbox" value="Reciclaje"> Campaña de reciclaje escolar</label>
+              <label><input type="checkbox" value="Difusión"> Difusión ambiental en redes</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-blue">Únete al cambio</button>
+          <div id="formFeedback" class="form-feedback">
+            ¡Gracias por sumarte a EcoAcción 13! Hemos registrado tu participación.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer>
+    <p><strong>EcoAcción 13</strong> · Proyecto Escolar sobre el Objetivo de Desarrollo Sostenible 13: Acción por el Clima (ONU)</p>
+    <p>Diseñado por estudiantes de preparatoria por un futuro sostenible · 2026</p>
+  </footer>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const feedback = document.getElementById('formFeedback');
+      feedback.style.display = 'block';
+      document.getElementById('ecoForm').reset();
+    }
+  </script>
+
+</body>
+</html>
